@@ -438,6 +438,60 @@ nav a.active::after {
 }
 
 /* ============================================================
+   EVENTS
+   ============================================================ */
+
+.events-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 120px 80px 80px;
+}
+
+.events-content {
+  text-align: center;
+}
+
+.events-intro {
+  font-size: 32px;
+  margin-bottom: 48px;
+}
+
+.event-date {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 16px;
+}
+
+.event-venue {
+  font-size: 48px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.event-address {
+  font-size: 20px;
+  line-height: 1.4;
+  margin-bottom: 32px;
+}
+
+.event-map {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--black);
+  padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+
+.event-map:hover {
+  opacity: 0.5;
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 
@@ -548,8 +602,13 @@ nav a.active::after {
     align-items: flex-start;
   }
 
-  .contact-main {
+  .contact-main,
+  .events-main {
     padding: 100px 20px 60px;
+  }
+
+  .event-venue {
+    font-size: 36px;
   }
 
   .home-main {
@@ -562,6 +621,19 @@ nav a.active::after {
     padding: 20px 16px 0 16px;
   }
 
+  .logo-name {
+    font-size: 26px;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
   .music-main {
     padding: 100px 16px 60px;
   }
@@ -569,5 +641,17 @@ nav a.active::after {
   .album-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  header {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  nav {
+    gap: 16px;
+    padding-top: 0;
   }
 }
