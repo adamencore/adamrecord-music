@@ -40,13 +40,62 @@
 
   <main class="story-main">
     <div class="story-content">
-      <p class="story-eyebrow">Flower Girl</p>
-      <div class="story-player">
-        <iframe src="https://drive.google.com/file/d/1FfOGxCioRs_0yvbcOPUMG8-McURZXO5K/preview" title="Flower Girl" allow="autoplay" loading="lazy"></iframe>
+      <p class="story-eyebrow">Audio Story</p>
+      <h1 class="story-title"><em>Flower Girl</em></h1>
+      <div class="player" id="player">
+        <audio id="audio" src="audio/flower-girl.mp3" preload="metadata"></audio>
+        <button class="player-btn" id="btn" type="button" aria-label="Play">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="player-track">
+          <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+          <div class="player-times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+        </div>
       </div>
-      <a class="story-open" href="https://drive.google.com/file/d/1FfOGxCioRs_0yvbcOPUMG8-McURZXO5K/view" target="_blank" rel="noopener">Open in Google Drive</a>
     </div>
   </main>
+
+  <script>
+    (function () {
+      var a = document.getElementById('audio');
+      var btn = document.getElementById('btn');
+      var seek = document.getElementById('seek');
+      var cur = document.getElementById('cur');
+      var dur = document.getElementById('dur');
+      var player = document.getElementById('player');
+      var dragging = false;
+
+      function fmt(t) {
+        if (!isFinite(t)) return '0:00';
+        var m = Math.floor(t / 60), s = Math.floor(t % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+      function paint() {
+        var p = a.duration ? (a.currentTime / a.duration) * 1000 : 0;
+        if (!dragging) seek.value = p;
+        seek.style.setProperty('--fill', (seek.value / 10) + '%');
+        cur.textContent = fmt(a.currentTime);
+      }
+      btn.addEventListener('click', function () {
+        if (a.paused) { a.play(); } else { a.pause(); }
+      });
+      a.addEventListener('play', function () { player.classList.add('playing'); btn.setAttribute('aria-label', 'Pause'); });
+      a.addEventListener('pause', function () { player.classList.remove('playing'); btn.setAttribute('aria-label', 'Play'); });
+      a.addEventListener('ended', function () { a.currentTime = 0; paint(); });
+      function setDur() { dur.textContent = fmt(a.duration); paint(); }
+      a.addEventListener('loadedmetadata', setDur);
+      a.addEventListener('durationchange', setDur);
+      if (a.readyState >= 1) { setDur(); }
+      a.addEventListener('timeupdate', paint);
+      seek.addEventListener('input', function () {
+        dragging = true;
+        if (a.duration) { a.currentTime = (seek.value / 1000) * a.duration; }
+        paint();
+      });
+      seek.addEventListener('change', function () { dragging = false; });
+    })();
+  </script>
 
 </body>
 </html>

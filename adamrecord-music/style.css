@@ -517,31 +517,115 @@ nav a.active::after {
   margin-bottom: 32px;
 }
 
-.story-player {
-  width: 100%;
-  margin-bottom: 32px;
+.story-title {
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 40px;
 }
 
-.story-player iframe {
+.player {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.player-btn {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--black);
+  background: transparent;
+  color: var(--black);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.player-btn:hover {
+  background: var(--black);
+  color: var(--cream);
+}
+
+.player-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.player-btn .icon-pause,
+.player.playing .player-btn .icon-play {
+  display: none;
+}
+
+.player.playing .player-btn .icon-pause {
+  display: block;
+}
+
+.player-track {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-track input[type="range"] {
+  --fill: 0%;
+  -webkit-appearance: none;
+  appearance: none;
   display: block;
   width: 100%;
-  height: 300px;
-  border: 0;
-  border-radius: 12px;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.player-track input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--black) var(--fill), var(--light-grey) var(--fill));
+}
+
+.player-track input[type="range"]::-moz-range-track {
+  height: 2px;
   background: var(--light-grey);
 }
 
-.story-open {
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--black);
-  padding-bottom: 2px;
-  transition: opacity 0.2s;
+.player-track input[type="range"]::-moz-range-progress {
+  height: 2px;
+  background: var(--black);
 }
 
-.story-open:hover {
-  opacity: 0.5;
+.player-track input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 0;
+}
+
+.player-track input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 0;
+}
+
+.player-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+  margin-top: 6px;
 }
 
 /* ============================================================
@@ -659,6 +743,10 @@ nav a.active::after {
   .events-main,
   .story-main {
     padding: 100px 20px 60px;
+  }
+
+  .story-title {
+    font-size: 36px;
   }
 
   .event-venue {
