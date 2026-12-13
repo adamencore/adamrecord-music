@@ -492,6 +492,59 @@ nav a.active::after {
 }
 
 /* ============================================================
+   STORY (unlisted audio page)
+   ============================================================ */
+
+.story-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 120px 80px 80px;
+}
+
+.story-content {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+}
+
+.story-eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 32px;
+}
+
+.story-player {
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.story-player iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--light-grey);
+}
+
+.story-open {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--black);
+  padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+
+.story-open:hover {
+  opacity: 0.5;
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 
@@ -603,7 +656,8 @@ nav a.active::after {
   }
 
   .contact-main,
-  .events-main {
+  .events-main,
+  .story-main {
     padding: 100px 20px 60px;
   }
 
